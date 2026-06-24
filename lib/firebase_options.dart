@@ -44,7 +44,7 @@ class DefaultFirebaseOptions {
   // └──────────────────────────────────────────────────────────────┘
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBlpfNcEjcP_xABbW0K06XngjtlQMGhe9w',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_WEB'),
     appId: '1:319107011911:web:2dec7e58ffef2ab18e6862',
     messagingSenderId: '319107011911',
     projectId: 'lito-app-rishav',
@@ -53,14 +53,14 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDjlTGjoSla7DVTlspWYzEcxhivtAiQP3o',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_ANDROID'),
     appId: '1:319107011911:android:065ab464051bf9728e6862',
     messagingSenderId: '319107011911',
     projectId: 'lito-app-rishav',
     storageBucket: 'lito-app-rishav.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDqc5D2NsPg8-gbnyma9HUR25npoFE7zoU',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_IOS'),
     appId: '1:319107011911:ios:b6e23c785a901fa18e6862',
     messagingSenderId: '319107011911',
     projectId: 'lito-app-rishav',
@@ -68,7 +68,7 @@ class DefaultFirebaseOptions {
     iosBundleId: 'com.example.lito',
   );
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDqc5D2NsPg8-gbnyma9HUR25npoFE7zoU',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_MACOS'),
     appId: '1:319107011911:ios:b6e23c785a901fa18e6862',
     messagingSenderId: '319107011911',
     projectId: 'lito-app-rishav',

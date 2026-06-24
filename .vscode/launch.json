@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "lito",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define-from-file=secrets.json"
+      ]
+    },
+    {
+      "name": "lito (profile mode)",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define-from-file=secrets.json"
+      ],
+      "flutterMode": "profile"
+    },
+    {
+      "name": "lito (release mode)",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define-from-file=secrets.json"
+      ],
+      "flutterMode": "release"
+    }
+  ]
+}

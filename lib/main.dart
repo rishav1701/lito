@@ -9,7 +9,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   bool isFirebaseConfigured = true;
-  if (DefaultFirebaseOptions.currentPlatform.apiKey == 'YOUR_API_KEY') {
+  if (DefaultFirebaseOptions.currentPlatform.apiKey.isEmpty ||
+      DefaultFirebaseOptions.currentPlatform.apiKey == 'YOUR_API_KEY') {
     isFirebaseConfigured = false;
   }
 
