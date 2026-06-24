@@ -1,8 +1,8 @@
 # Lito — Personal Productivity App
 
-A premium, dark-themed Flutter productivity app for **task management** and **habit tracking** with analytics.
+Lito is a premium, dark-themed productivity workspace designed to help users organize their daily routines and build long-term consistency. The core idea is to combine fluid task management, habit building (with streak mechanics), and detailed productivity analytics into a single cohesive, high-performance local application.
 
-Built with Clean Architecture, Riverpod state management, and Drift for local persistence.
+Built using Flutter, Lito adopts **Clean Architecture** patterns, **Riverpod** for robust state management, and **Drift (sqlite)** for offline-first local persistence.
 
 ---
 
@@ -131,16 +131,39 @@ lib/
 
 ## Setup & Run
 
+### 1. Install Dependencies
+Install all required package dependencies:
 ```bash
-# 1. Install dependencies
 flutter pub get
-
-# 2. Generate Drift database code
-dart run build_runner build --delete-conflicting-outputs
-
-# 3. Run the app
-flutter run
 ```
+
+### 2. Generate Drift Database Code
+Generate local database helpers and schemas:
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+### 3. Configure API Keys & Secrets
+To keep Firebase API keys secure and excluded from version control, they are loaded dynamically at compile time:
+1. **App Secrets**: Copy the secrets template and replace the placeholder values with your Firebase Project API keys:
+   ```bash
+   cp secrets.json.example secrets.json
+   ```
+2. **Android Configuration**: Copy the Android Firebase template and replace the placeholder API key and project info:
+   ```bash
+   cp android/app/google-services.json.example android/app/google-services.json
+   ```
+
+### 4. Run the Application
+* **Command Line**:
+  Pass the secrets file using the `--dart-define-from-file` parameter:
+  ```bash
+  flutter run --dart-define-from-file=secrets.json
+  ```
+* **VS Code**:
+  Open the project and press `F5` or go to the debug panel. The preconfigured `.vscode/launch.json` will automatically supply the secrets configuration.
+* **Android Studio / IntelliJ**:
+  Select the configured `main.dart` run configuration from the dropdown and run/debug. The arguments are automatically passed.
 
 ---
 
