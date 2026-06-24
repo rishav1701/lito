@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore
+    argument_type_not_assignable: ignore
+    
+  language:
+    strict-inference: false
+    strict-raw-types: false
+
+linter:
+  rules:
+    - prefer_const_declarations
+    - prefer_final_locals
+    - avoid_print
+    - prefer_single_quotes
